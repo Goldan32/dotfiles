@@ -13,6 +13,11 @@ local home = os.getenv("HOME")
 hl.plugin.load("/opt/hyprland-0.56.2/lib/libhy3.so")
 local hy3 = hl.plugin.hy3
 
+-------------------
+---- SCRIPTS ------
+-------------------
+local laptopMonitorSwitch = dofile(home .. "/.config/hypr/scripts/laptop_monitor_switch.lua")
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -33,7 +38,6 @@ local lockScreen = "$HOME/.config/hypr/scripts/lock_screen.sh"
 local wifiSettings = "wezterm --config-file $HOME/.config/wezterm/wezterm-hyprland.lua start -- nmtui"
 local volumeScript = "$HOME/.config/hypr/scripts/volume.sh"
 local timeScript = "$HOME/.config/hypr/scripts/time_and_battery.sh"
-local laptopMonitorSwitch = "$HOME/.config/hypr/scripts/laptop_monitor_switch.sh toggle"
 local switchAudio = "$HOME/.local/bin/switch-audio"
 local threeWindows = "$HOME/.config/hypr/scripts/three-vertical.sh"
 local waybar = "$HOME/.nix-profile/bin/waybar"
@@ -262,7 +266,7 @@ hl.bind("SUPER + HOME", exec(lockScreen))
 hl.bind("SUPER + 2", exec(soundSettings))
 hl.bind("SUPER + 1", exec(bluetoothSettings))
 hl.bind("SUPER + 3", exec(wifiSettings))
-hl.bind("SUPER + P", exec(laptopMonitorSwitch))
+hl.bind("SUPER + P", laptopMonitorSwitch.toggle)
 hl.bind("SUPER + Q", exec(timeScript))
 hl.bind("SUPER + M", exec(switchAudio))
 hl.bind("ALT + M", exec(threeWindows))
