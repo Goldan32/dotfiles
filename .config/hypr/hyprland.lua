@@ -271,6 +271,7 @@ hl.bind("SUPER + Q", exec(timeScript))
 hl.bind("SUPER + M", exec(switchAudio))
 hl.bind("ALT + M", exec(threeWindows))
 hl.bind("SUPER + O", exec("obsidian"))
+hl.bind("ALT + 0", exec("dunstctl close-all"))
 
 -- Move focus (right hand hjkl) and move windows
 for key, dir in pairs({ H = "l", L = "r", K = "u", J = "d" }) do
