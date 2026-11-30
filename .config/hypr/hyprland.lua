@@ -30,7 +30,7 @@ local terminal = "PATH=$HOME/.local/bin:$PATH; $HOME/.config/hypr/scripts/launch
 local terminalNew = "$HOME/.local/bin/kitty"
 local fileManager = "thunar"
 local menu = "wofi --show drun"
-local browser = "$HOME/.local/bin/nightly"
+local browser = "firefox"
 local soundSettings = "pavucontrol"
 local bluetoothSettings = "blueman-manager"
 local backupTerminal = "gnome-terminal"
