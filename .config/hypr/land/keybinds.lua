@@ -22,7 +22,6 @@ hl.bind("SUPER + 1", exec(progs.bluetoothSettings))
 hl.bind("SUPER + 3", exec(progs.wifiSettings))
 hl.bind("SUPER + P", exec(progs.laptopMonitorSwitch))
 hl.bind("SUPER + Q", exec(progs.timeScript))
-hl.bind("SUPER + M", exec(progs.switchAudio))
 
 -- Move focus (right hand hjkl) and move windows
 for key, dir in pairs({ H = "l", L = "r", K = "u", J = "d" }) do
