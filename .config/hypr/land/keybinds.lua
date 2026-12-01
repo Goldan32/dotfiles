@@ -1,6 +1,7 @@
 local progs = require("land.programs")
 local hy3 = hl.plugin.hy3
 local exec = hl.dsp.exec_cmd
+local home = os.getenv("HOME")
 
 -- hy3 groups
 hl.bind("ALT + A", hy3.make_group("v", { ephemeral = "force" }))
@@ -19,7 +20,6 @@ hl.bind("ALT + B", exec(progs.browser))
 hl.bind("SUPER + HOME", exec(progs.lockScreen))
 hl.bind("SUPER + 2", exec(progs.soundSettings))
 hl.bind("SUPER + 1", exec(progs.bluetoothSettings))
-hl.bind("SUPER + 3", exec(progs.wifiSettings))
 hl.bind("SUPER + P", exec(progs.laptopMonitorSwitch))
 hl.bind("SUPER + Q", exec(progs.timeScript))
 
@@ -90,35 +90,19 @@ hl.bind("XF86AudioLowerVolume", exec(progs.volumeScript .. " down"), { repeating
 hl.bind("XF86AudioRaiseVolume", exec(progs.volumeScript .. " up"), { repeating = true })
 
 -- Screenshots
--- Entire screen
-hl.bind("SHIFT + Print", exec([[grim - | tee $HOME/.screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy]]))
--- Selected region
-hl.bind("Print", exec([[grim -g "$(slurp)" - | tee $HOME/.screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy]]))
--- Active window (rewritten: the original only parsed the `at:` line, so the size was missing; needs jq)
-hl.bind(
-  "CTRL + Print",
-  exec(
-    [[grim -g "$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')" - | tee $HOME/.screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy]]
-  )
-)
+local screenshot = home .. "/.config/hypr/scripts/screenshot.sh"
+hl.bind("SHIFT + Print", exec(screenshot .. " screen"))
+hl.bind("Print", exec(screenshot .. " region"))
+hl.bind("CTRL + Print", exec(screenshot .. " window"))
 
 -- Brightness
-hl.bind(
-  "XF86MonBrightnessUp",
-  exec(
-    [[bash -c 'brightnessctl set +5% && dunstify -r 9999 -h int:value:$(brightnessctl get | awk "{print int(\$1 * 100 / $(brightnessctl max))}") "Brightness"']]
-  )
-)
-hl.bind(
-  "XF86MonBrightnessDown",
-  exec(
-    [[bash -c 'brightnessctl set 5%- && dunstify -r 9999 -h int:value:$(brightnessctl get | awk "{print int(\$1 * 100 / $(brightnessctl max))}") "Brightness"']]
-  )
-)
+local brightness = home .. "/.config/hypr/scripts/brightness.sh"
+hl.bind("XF86MonBrightnessUp", exec(brightness .. " up"))
+hl.bind("XF86MonBrightnessDown", exec(brightness .. " down"))
 
 -- Float, resize to 2300x1434 and center
 hl.bind("SUPER + F", function()
   hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-  hl.dispatch(hl.dsp.window.resize({ x = 2300, y = 1434 })) -- no `relative` = exact size
+  hl.dispatch(hl.dsp.window.resize({ x = 2300, y = 1434 }))
   hl.dispatch(hl.dsp.window.center())
 end)
