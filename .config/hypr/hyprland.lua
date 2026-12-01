@@ -1,6 +1,13 @@
+-- Hyprland overwrites normal require
 local require = __require
 
-local utils = require("land.utils")
+-- Add dir to lua plugin system
+local entry = os.getenv("HOME") .. ".local/lua-utils"
+if not package.path:find(entry, 1, true) then
+  package.path = entry .. package.path
+end
+
+local utils = require("utils")
 
 local hy3_path = utils.pick({
   normal = "/run/current-system/sw/lib/libhy3.so",

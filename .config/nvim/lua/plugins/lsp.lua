@@ -154,7 +154,7 @@ return {
     -- end
 
     local servers
-    servers = require 'plugins.lsp.servers'
+    servers = require 'plugins.lsp-servers'
     for server, config in pairs(servers) do
       vim.lsp.config[server] = config
       vim.lsp.enable(server)
