@@ -1,4 +1,4 @@
-local utils = require("land.utils")
+local utils = require("utils")
 local progs = require("land.programs")
 
 utils.run({

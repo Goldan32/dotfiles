@@ -2,10 +2,8 @@
 local require = __require
 
 -- Add dir to lua plugin system
-local entry = os.getenv("HOME") .. ".local/lua-utils"
-if not package.path:find(entry, 1, true) then
-  package.path = entry .. package.path
-end
+local entry = os.getenv("HOME") .. "/.local/lua-utils"
+package.path = entry .. "/?.lua;" .. package.path
 
 local utils = require("utils")
 

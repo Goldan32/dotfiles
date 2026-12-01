@@ -1,6 +1,6 @@
 local M = {}
 
-local utils = require("land.utils")
+local utils = require("utils")
 
 M.terminal = "PATH=$HOME/.local/bin:$PATH; $HOME/.config/hypr/scripts/launch_kitty.sh"
 M.terminalNew = "kitty"
