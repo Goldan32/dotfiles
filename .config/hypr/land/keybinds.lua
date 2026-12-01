@@ -1,4 +1,5 @@
 local progs = require("land.programs")
+
 local hy3 = hl.plugin.hy3
 local exec = hl.dsp.exec_cmd
 local home = os.getenv("HOME")
@@ -20,8 +21,10 @@ hl.bind("ALT + B", exec(progs.browser))
 hl.bind("SUPER + HOME", exec(progs.lockScreen))
 hl.bind("SUPER + 2", exec(progs.soundSettings))
 hl.bind("SUPER + 1", exec(progs.bluetoothSettings))
-hl.bind("SUPER + P", exec(progs.laptopMonitorSwitch))
+hl.bind("SUPER + P", progs.laptopMonitorSwitch.toggle)
 hl.bind("SUPER + Q", exec(progs.timeScript))
+hl.bind("SUPER + O", exec("obsidian"))
+hl.bind("ALT + 0", exec("dunstctl close-all"))
 
 -- Move focus (right hand hjkl) and move windows
 for key, dir in pairs({ H = "l", L = "r", K = "u", J = "d" }) do
