@@ -1,15 +1,15 @@
 return {
-  'MagicDuck/grug-far.nvim',
+  "MagicDuck/grug-far.nvim",
   config = function()
-    require('grug-far').setup()
+    require("grug-far").setup()
   end,
   keys = {
     {
-      '<leader>sp',
+      "<leader>sp",
       function()
-        require('grug-far').open()
+        require("grug-far").open()
       end,
-      desc = 'Search and replace',
+      desc = "Search and replace",
     },
   },
 }

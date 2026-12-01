@@ -1,10 +1,10 @@
 return {
-  'nvim-lualine/lualine.nvim',
+  "nvim-lualine/lualine.nvim",
   opts = {
-    theme = 'auto',
+    theme = "auto",
     sections = {
       lualine_y = {},
     },
   },
-  dependencies = { 'nvim-tree/nvim-web-devicons' },
+  dependencies = { "nvim-tree/nvim-web-devicons" },
 }

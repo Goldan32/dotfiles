@@ -1,8 +1,8 @@
 return {
-  'Norodix/Numspect.nvim',
+  "Norodix/Numspect.nvim",
   opts = {
     mappings = {
-      ['?'] = 'trigger',
+      ["?"] = "trigger",
     },
   },
 }

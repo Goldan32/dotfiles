@@ -1,29 +1,29 @@
 return {
-  'folke/tokyonight.nvim',
+  "folke/tokyonight.nvim",
   lazy = false,
   priority = 1000, -- Make sure to load this before all the other start plugins.
   opts = {
     lualine = false,
     on_colors = function(colors)
-      colors.bg = '#202020'
-      colors.fg_dark = '#777777'
-      colors.bg_statusline = '#202020'
-      colors.bg_sidebar = '#1a1a1a'
-      colors.fg_gutter = '#303030'
-      colors.bg_highlight = '#303030'
+      colors.bg = "#202020"
+      colors.fg_dark = "#777777"
+      colors.bg_statusline = "#202020"
+      colors.bg_sidebar = "#1a1a1a"
+      colors.fg_gutter = "#303030"
+      colors.bg_highlight = "#303030"
     end,
     on_highlights = function(hl, c)
-      for _, group in ipairs {
-        'NormalFloat',
-        'FloatBorder',
-        'Pmenu',
-        'TelescopeNormal',
-        'TelescopeBorder',
-        'TelescopePromptNormal',
-        'TelescopePromptBorder',
-        'TelescopeResultsNormal',
-        'TelescopePreviewNormal',
-      } do
+      for _, group in ipairs({
+        "NormalFloat",
+        "FloatBorder",
+        "Pmenu",
+        "TelescopeNormal",
+        "TelescopeBorder",
+        "TelescopePromptNormal",
+        "TelescopePromptBorder",
+        "TelescopeResultsNormal",
+        "TelescopePreviewNormal",
+      }) do
         hl[group] = { bg = c.bg }
       end
 
@@ -37,9 +37,9 @@ return {
     end,
   },
   init = function()
-    vim.cmd.colorscheme 'tokyonight-night'
+    vim.cmd.colorscheme("tokyonight-night")
 
     -- You can configure highlights by doing something like:
-    vim.cmd.hi 'Comment gui=none'
+    vim.cmd.hi("Comment gui=none")
   end,
 }

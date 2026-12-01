@@ -1,12 +1,12 @@
 return {
-  'ggandor/leap.nvim',
+  "ggandor/leap.nvim",
   lazy = false,
   config = function()
     -- print '---INFO: Starting leap.nvim config ---'
 
-    local status_ok, leap = pcall(require, 'leap')
+    local status_ok, leap = pcall(require, "leap")
     if not status_ok then
-      print '---ERROR: Failed to require leap.nvim ---'
+      print("---ERROR: Failed to require leap.nvim ---")
       return
     end
 
@@ -39,7 +39,12 @@ return {
 
     -- Let's try mapping a completely different key to see if Leap's <Plug> targets work at all
     -- print "---INFO: Setting up 'qq' as a test mapping for Leap ---"
-    vim.keymap.set({ 'n', 'x', 'o' }, 'qq', '<Plug>(leap-forward-to)', { noremap = true, silent = true, desc = 'TEST Leap forward' })
+    vim.keymap.set(
+      { "n", "x", "o" },
+      "qq",
+      "<Plug>(leap-forward-to)",
+      { noremap = true, silent = true, desc = "TEST Leap forward" }
+    )
 
     -- print '---INFO: leap.nvim config finished ---'
   end,

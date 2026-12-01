@@ -1,14 +1,14 @@
 return { -- Autoformat
-  'stevearc/conform.nvim',
+  "stevearc/conform.nvim",
   lazy = false,
   keys = {
     {
-      '<leader>F',
+      "<leader>F",
       function()
-        require('conform').format { async = true, lsp_fallback = true }
+        require("conform").format({ async = true, lsp_fallback = true })
       end,
-      mode = '',
-      desc = '[F]ormat buffer',
+      mode = "",
+      desc = "[F]ormat buffer",
     },
   },
   opts = {
@@ -28,15 +28,15 @@ return { -- Autoformat
       }
     end,
     formatters_by_ft = {
-      lua = { 'stylua' },
-      svelte = { 'prettierd' },
-      typescript = { 'prettierd' },
-      javascript = { 'prettierd' },
-      c = { 'clang_format' },
-      h = { 'clang_format' },
-      cpp = { 'clang_format' },
-      nix = { 'nixfmt' },
-      python = { 'ruff_fix', 'ruff_organize_imports', 'ruff_format' },
+      lua = { "stylua" },
+      svelte = { "prettierd" },
+      typescript = { "prettierd" },
+      javascript = { "prettierd" },
+      c = { "clang_format" },
+      h = { "clang_format" },
+      cpp = { "clang_format" },
+      nix = { "nixfmt" },
+      python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
