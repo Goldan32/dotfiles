@@ -104,16 +104,7 @@ fm() {
 nohup () { command nohup "$@" > /dev/null 2>&1 }
 
 if [[ $mode == corpo ]]; then
-    NVIM_BIN="${HOME}/.local/share/bob/nvim-bin/nvim"
-    nvim () {
-        if [ -z $1 ]; then
-            "$NVIM_BIN"
-        elif [ -d "$1" ]; then
-            "${NVIM_BIN}" --cmd "cd $1"
-        else
-            "${NVIM_BIN}" "$1"
-        fi
-    }
+    export NVIM_BIN="${HOME}/.local/share/bob/nvim-bin/nvim"
 fi
 
 # Keybinds

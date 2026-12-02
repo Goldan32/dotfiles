@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+if [[ $# -eq 0 ]]; then
+    "$NVIM_BIN"
+elif [[ -d "$1" ]]; then
+    "$NVIM_BIN" --cmd "cd $1"
+else
+    "$NVIM_BIN" "$1"
+fi
