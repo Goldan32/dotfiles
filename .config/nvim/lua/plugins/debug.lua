@@ -6,23 +6,40 @@
 -- be extended to other languages as well. That's why it's called
 -- kickstart.nvim and not kitchen-sink.nvim ;)
 
+local utils = require("utils")
+local mode_deps = utils.pick({
+  normal = {
+    "rcarriga/nvim-dap-ui",
+    "nvim-neotest/nvim-nio",
+    "leoluz/nvim-dap-go",
+  },
+  corpo = {
+    "rcarriga/nvim-dap-ui",
+    "nvim-neotest/nvim-nio",
+    "leoluz/nvim-dap-go",
+    "williamboman/mason.nvim",
+    "jay-babu/mason-nvim-dap.nvim",
+  },
+})
+
 return {
   -- NOTE: Yes, you can install new plugins here!
   "mfussenegger/nvim-dap",
   -- NOTE: And you can specify dependencies as well
-  dependencies = {
-    -- Creates a beautiful debugger UI
-    "rcarriga/nvim-dap-ui",
-
-    -- Required dependency for nvim-dap-ui
-    "nvim-neotest/nvim-nio",
-
-    -- Add your own debuggers here
-    "leoluz/nvim-dap-go",
-  },
+  dependencies = mode_deps,
   config = function()
     local dap = require("dap")
     local dapui = require("dapui")
+
+    if utils.mode == "corpo" then
+      require("mason-nvim-dap").setup({
+        automatic_setup = true,
+        handlers = {},
+        ensure_installed = {
+          "delve",
+        },
+      })
+    end
 
     -- Basic debugging keymaps, feel free to change to your liking!
     vim.keymap.set("n", "<F5>", dap.continue, { desc = "Debug: Start/Continue" })

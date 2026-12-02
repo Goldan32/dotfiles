@@ -1,15 +1,21 @@
--- LSP Configuration & Plugins
-return {
-  "neovim/nvim-lspconfig",
-  dependencies = {
-    -- Useful status updates for LSP.
-    -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
+local utils = require("utils")
+local mode_deps = utils.pick({
+  normal = {
     { "j-hui/fidget.nvim", opts = {} },
-
-    -- `neodev` configures Lua LSP for your Neovim config, runtime and plugins
-    -- used for completion, annotations and signatures of Neovim apis
     { "folke/neodev.nvim", opts = {} },
   },
+  corpo = {
+    { "williamboman/mason.nvim", config = true }, -- NOTE: Must be loaded before dependants
+    { "j-hui/fidget.nvim", opts = {} },
+    { "folke/neodev.nvim", opts = {} },
+    "williamboman/mason-lspconfig.nvim",
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+  },
+})
+
+return {
+  "neovim/nvim-lspconfig",
+  dependencies = mode_deps,
   config = function()
     --  This function gets run when an LSP attaches to a particular buffer.
     --    That is to say, every time a new file is opened that is associated with
@@ -155,9 +161,32 @@ return {
 
     local servers
     servers = require("plugins.lsp-servers")
-    for server, config in pairs(servers) do
-      vim.lsp.config[server] = config
-      vim.lsp.enable(server)
+
+    if utils.mode == "normal" then
+      for server, config in pairs(servers) do
+        vim.lsp.config[server] = config
+        vim.lsp.enable(server)
+      end
+    else
+      require("mason").setup()
+
+      local ensure_installed = vim.tbl_keys(servers or {})
+      vim.list_extend(ensure_installed, {
+        "stylua",
+        "prettierd",
+      })
+      require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
+
+      require("mason-lspconfig").setup({
+        handlers = {
+          function(server_name)
+            local server, config = servers[server_name] or {}
+            server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+            vim.lsp.config[server] = config
+            vim.lsp.enable(server)
+          end,
+        },
+      })
     end
   end,
 }

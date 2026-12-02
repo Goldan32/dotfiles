@@ -1,3 +1,6 @@
+local entry = os.getenv("HOME") .. "/.local/lua-utils"
+package.path = entry .. "/?.lua;" .. package.path
+
 require("options")
 require("keymaps")
 
@@ -34,15 +37,12 @@ require("lazy").setup({
   require("plugins.grug-far"),
   require("plugins.numspect"),
   require("plugins.theme-tokyonight"),
-  -- require 'plugins.theme-other',
   require("plugins.todo-comment"),
   require("plugins.treesitter"),
   require("plugins.which-key"),
   require("plugins.git-blame"),
   require("plugins.debug-view"),
-  -- require 'plugins.bookmarks',
-  --  require 'plugins.leap',
-  require("plugins.obsidian"),
+  require("plugins.bookmarks"),
 }, {
   ui = {
     -- If you are using a Nerd Font: set icons to an empty table which will use the
