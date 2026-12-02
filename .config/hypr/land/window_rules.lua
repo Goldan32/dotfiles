@@ -1,6 +1,6 @@
 hl.window_rule({
   name = "pavucontrol",
-  match = { class = "^(org.pulseaudio.pavucontrol)$" },
+  match = { class = "pavucontrol" },
   float = true,
   size = "740 1020",
 })
@@ -13,8 +13,8 @@ hl.window_rule({
 
 hl.window_rule({
   name = "slack",
-  match = { class = "^(slack)$" },
-  workspace = 10,
+  match = { class = "slack" },
+  workspace = 9,
 })
 
 return {}

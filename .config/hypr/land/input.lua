@@ -3,6 +3,7 @@ hl.config({
     kb_layout = "us,hu",
     kb_options = "grp:win_space_toggle,caps:swapescape",
     follow_mouse = 1,
+    mouse_refocus = false,
     sensitivity = 0.7, -- -1.0 - 1.0, 0 means no modification.
     accel_profile = "flat",
     repeat_rate = 50,
@@ -12,6 +13,12 @@ hl.config({
       natural_scroll = true,
     },
   },
+})
+
+hl.gesture({
+  fingers = 3,
+  direction = "horizontal",
+  action = "workspace",
 })
 
 -- Per-device input
