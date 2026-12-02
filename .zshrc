@@ -10,6 +10,20 @@ load_plugin zsh-autosuggestions
 load_plugin zsh-syntax-highlighting
 load_plugin --user jeffreytse --hash 91cafe4a09b6670cb8e761aa413e5f7b9e00816f --patch zsh-vi-mode
 
+hypr_mode() {
+  local file="$HOME/.local/.hyprland_mode"
+  local mode=normal line
+
+  if [[ -r $file ]]; then
+    read -r line < "$file"
+    line=${line//[[:space:]]/}
+    [[ $line == (normal|corpo) ]] && mode=$line
+  fi
+
+  print -r -- $mode
+}
+mode=$(hypr_mode)
+
 # Disable underline for syntax highlights
 (( ${+ZSH_HIGHLIGHT_STYLES} )) || typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[path]=none
@@ -24,6 +38,14 @@ case ":$PATH:" in
     *":$HOME/.local/bin:"*) ;;
     *) export PATH="$HOME/.local/bin:$PATH" ;;
 esac
+if [[ $mode == corpo && -d $HOME/.local/programs/pyenv ]]; then
+  export PYENV_ROOT="$HOME/.local/programs/pyenv"
+  case ":$PATH:" in
+    *":$PYENV_ROOT/bin:"*) ;;
+    *) export PATH="$PYENV_ROOT/bin:$PATH" ;;
+  esac
+  eval "$(pyenv init -)"
+fi
 
 eval "$(zoxide init zsh)"
 alias cd='z'
@@ -48,11 +70,14 @@ alias gitnorm='git -c core.pager=""'
 alias open='xdg-open'
 alias drag='ripdrag'
 if command -v bat &> /dev/null; then
-    alias cat="bat -pp --theme Material-Darker"
-    alias less="bat -p --theme Material-Darker"
+    alias cat="bat -pp --theme tokyonight_night"
+    alias less="bat -p --theme tokyonight_night"
 fi
 if [[ "$TERM" == "xterm-kitty" ]]; then
     alias ssh="kitten ssh"
+fi
+if [[ $mode == corpo ]]; then
+    alias fd='fdfind'
 fi
 
 # Functions
@@ -78,6 +103,19 @@ fm() {
 
 nohup () { command nohup "$@" > /dev/null 2>&1 }
 
+if [[ $mode == corpo ]]; then
+    NVIM_BIN="${HOME}/.local/share/bob/nvim-bin/nvim"
+    nvim () {
+        if [ -z $1 ]; then
+            "$NVIM_BIN"
+        elif [ -d "$1" ]; then
+            "${NVIM_BIN}" --cmd "cd $1"
+        else
+            "${NVIM_BIN}" "$1"
+        fi
+    }
+fi
+
 # Keybinds
 bindkey -M vicmd "k" history-beginning-search-backward
 bindkey -M vicmd "j" history-beginning-search-forward
@@ -98,4 +136,4 @@ precmd() { vcs_info }
 zstyle ':vcs_info:git:*' formats '%b '
 setopt PROMPT_SUBST
 NEWLINE=$'\n'
-PROMPT='%F{blue}%T%f %F{#D1FFBD}%n%f@${PROMPT_M} %B%F{cyan}%~%f%b %F{#FFA500}${vcs_info_msg_0_}%f${NEWLINE}%B%F{green}❯%f%b '
+PROMPT='%F{blue}%T%f %F{#D1FFBD}%n%f@${PROMPT_M} %B%F{cyan}%~%f%b %F{#FFA500}${vcs_info_msg_0_}%f%F{#0000FF}${CC%% *}%f${NEWLINE}%B%F{green}❯%f%b '
