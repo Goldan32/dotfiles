@@ -4,6 +4,10 @@ local utils = require("utils")
 
 M.terminal = "PATH=$HOME/.local/bin:$PATH; $HOME/.config/hypr/scripts/launch_kitty.sh"
 M.terminalNew = "kitty"
+M.terminalNew = utils.pick({
+  normal = "kitty",
+  corpo = "$HOME/.local/bin/kitty",
+})
 M.fileManager = "thunar"
 M.menu = utils.pick({
   normal = "rofi -theme normal -show drun",
