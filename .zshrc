@@ -67,7 +67,6 @@ alias cb='wl-copy --trim-newline'
 alias v='nvim'
 alias f='fzf'
 alias gitnorm='git -c core.pager=""'
-alias open='xdg-open'
 alias drag='ripdrag'
 if command -v bat &> /dev/null; then
     alias cat="bat -pp --theme tokyonight_night"
@@ -102,7 +101,26 @@ fm() {
     rm -f "$tmp"
 }
 
-nohup () { command nohup "$@" > /dev/null 2>&1 }
+detach() {
+    if (( $# == 0 )); then
+        echo "usage: detach <command> [args...]" >&2
+        return 1
+    fi
+
+    if ! (( $+commands[$1] || $+functions[$1] || $+aliases[$1] )); then
+        echo "detach: command not found: $1" >&2
+        return 127
+    fi
+
+    if (( $+commands[setsid] )); then
+        setsid -f "$@" </dev/null >/dev/null 2>&1
+    else
+        nohup "$@" </dev/null >/dev/null 2>&1 &!
+    fi
+}
+
+open() { detach xdg-open "$@"; }
+
 
 if [[ $mode == corpo ]]; then
     export NVIM_BIN="${HOME}/.local/share/bob/nvim-bin/nvim"
