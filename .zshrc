@@ -75,6 +75,7 @@ if command -v bat &> /dev/null; then
 fi
 if [[ "$TERM" == "xterm-kitty" ]]; then
     alias ssh="kitten ssh"
+    alias clear="printf '\033[2J\033[3J\033[H\'\r"
 fi
 if [[ $mode == corpo ]]; then
     alias fd='fdfind'
