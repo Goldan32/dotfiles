@@ -14,7 +14,10 @@ utils.run({
       hl.exec_cmd(progs.ciscoVpn)
       hl.exec_cmd(progs.waybar)
       hl.exec_cmd("slack")
-      hl.exec_cmd("firefox 'https://outlook.office.com/mail' 'https://outlook.office.com/calendar'")
+      hl.exec_cmd(
+        "firefox 'https://outlook.office.com/mail' 'https://outlook.office.com/calendar'",
+        { workspace = "9 silent" }
+      )
     end)
   end,
 })
