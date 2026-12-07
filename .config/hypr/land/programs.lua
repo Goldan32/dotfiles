@@ -26,7 +26,7 @@ M.waybar = utils.pick({
 })
 M.ciscoVpn = utils.pick({
   normal = "",
-  corpo = "/opt/sisco/secureclient/bin/vpnui",
+  corpo = "/opt/cisco/secureclient/bin/vpnui",
 })
 M.laptopMonitorSwitch = require("scripts.laptop_monitor_switch")
 
