@@ -125,3 +125,8 @@
     timeout = 0
     override_pause_level = 60
     default_icon = dialog-warning
+
+[slack]
+    appname = Slack
+    override_dbus_timeout = 0
+    ignore_dbusclose = true
