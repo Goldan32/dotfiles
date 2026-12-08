@@ -117,6 +117,7 @@ hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "default
 hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "default" })
 hl.animation({ leaf = "fade", enabled = true, speed = 4, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "default", style = "slide" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "default", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 8, bezier = "default", style = "fade" })
 
 return M
