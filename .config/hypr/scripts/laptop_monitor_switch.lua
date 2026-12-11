@@ -74,6 +74,7 @@ function M.toggle()
   else
     M.turn_on()
   end
+  hl.exec_cmd("kill -9 `pgrep waybar` && sleep 4 && setsid -f waybar < /dev/null > /dev/null 2>&1")
 end
 
 return M
