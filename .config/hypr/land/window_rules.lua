@@ -17,4 +17,12 @@ hl.window_rule({
   workspace = 9,
 })
 
+hl.window_rule({
+  name = "spotify-special",
+  match = {
+    class = "^([Ss]potify)$",
+  },
+  workspace = "special:magic",
+})
+
 return {}
