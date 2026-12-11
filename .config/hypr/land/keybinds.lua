@@ -48,7 +48,6 @@ local workspaces = {
   { "SUPER", "7", 7 },
   { "SUPER", "8", 8 },
   { "ALT", "9", 9 },
-  { "SUPER", "4", 10 },
 }
 for _, w in ipairs(workspaces) do
   local mod, key, id = w[1], w[2], w[3]
@@ -64,6 +63,7 @@ hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Special workspace (scratchpad)
 hl.bind("SUPER + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind("SUPER + 4", hl.dsp.workspace.toggle_special("vpn"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Resize active window (repeats while held)

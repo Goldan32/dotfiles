@@ -8,7 +8,7 @@ hl.window_rule({
 hl.window_rule({
   name = "vpn",
   match = { class = "^(com.cisco.secureclient.gui)$" },
-  workspace = 10,
+  workspace = "special:vpn",
 })
 
 hl.window_rule({
